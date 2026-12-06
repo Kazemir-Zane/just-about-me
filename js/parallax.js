@@ -80,6 +80,15 @@ export function initParallax() {
         });
     }
 
+    gsap.from('.hero-top-strip, .hero-credits span, .hero-part-block, .hero-cta-cluster', {
+        y: 18,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.05,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity'
+    });
+
     const mm = gsap.matchMedia();
 
     mm.add('(min-width: 768px)', () => {
@@ -132,6 +141,26 @@ export function initParallax() {
             }
         });
 
+        document.querySelectorAll('.bg-ribbon-parallax').forEach((layer) => {
+            const dir = Number(layer.dataset.dir || 1);
+            const section = layer.closest('section');
+            if (!section) return;
+            gsap.fromTo(
+                layer,
+                { xPercent: dir * -12 },
+                {
+                    xPercent: dir * 12,
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: section,
+                        start: 'top bottom',
+                        end: 'bottom top',
+                        scrub: true
+                    }
+                }
+            );
+        });
+
         const metricsTrigger = {
             trigger: '.metrics-showcase',
             start: 'top bottom',
@@ -157,6 +186,21 @@ export function initParallax() {
             scrollTrigger: metricsTrigger
         });
 
+        gsap.fromTo(
+            '.editorial-sub-banner',
+            { xPercent: -2.5 },
+            {
+                xPercent: 2.5,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '.editorial-sub-banner',
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    scrub: true
+                }
+            }
+        );
+
         gsap.to('#lanyard-card', {
             yPercent: -10,
             ease: 'none',
@@ -180,6 +224,36 @@ export function initParallax() {
             trigger: '.metrics-showcase',
             start: 'top 86%',
             once: true
+        }
+    });
+
+    ScrollTrigger.create({
+        trigger: '.metrics-showcase',
+        start: 'top 86%',
+        once: true,
+        onEnter: () => {
+            document.querySelectorAll('.metric-circle .circle-value').forEach((el) => {
+                if (el.dataset.counted) return;
+                el.dataset.counted = '1';
+                const raw = el.textContent.trim();
+                const match = raw.match(/^(\d+(?:\.\d+)?)(.*)$/);
+                if (!match) return;
+                const endVal = parseFloat(match[1]);
+                const suffix = match[2] || '';
+                const decimals = match[1].includes('.') ? match[1].split('.')[1].length : 0;
+                const proxy = { val: 0 };
+                gsap.to(proxy, {
+                    val: endVal,
+                    duration: 1.05,
+                    ease: 'power2.out',
+                    onUpdate: () => {
+                        const formatted = decimals > 0
+                            ? proxy.val.toFixed(decimals)
+                            : Math.round(proxy.val).toString();
+                        el.textContent = `${formatted}${suffix}`;
+                    }
+                });
+            });
         }
     });
 
