@@ -1,11 +1,11 @@
-import { createToast, initHeroInteractions, initScrollObservers } from './ui.js?v=20261206b';
-import { initParallax } from './parallax.js?v=20261206b';
-import { initAudio } from './audio.js?v=20261206b';
-import { initTerminal } from './terminal.js?v=20261206b';
-import { initArcade } from './arcade.js?v=20261206b';
-import { initPresence } from './presence.js?v=20261206b';
-import { initConnect } from './connect.js?v=20261206b';
-import { initRofi } from './rofi.js?v=20261206b';
+import { createToast, initHeroInteractions, initScrollObservers } from './ui.js?v=20261207d';
+import { initParallax } from './parallax.js?v=20261207d';
+import { initAudio } from './audio.js?v=20261207d';
+import { initTerminal } from './terminal.js?v=20261207d';
+import { initArcade } from './arcade.js?v=20261207d';
+import { initPresence } from './presence.js?v=20261207d';
+import { initConnect } from './connect.js?v=20261207d';
+import { initRofi } from './rofi.js?v=20261207d';
 
 const showToast = createToast();
 const { scrollToTarget, refreshScroll, stopScroll, startScroll } = initParallax();

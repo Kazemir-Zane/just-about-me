@@ -14,6 +14,8 @@
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
+    transform: translateZ(0);
+    will-change: background-color;
     transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
 }
 
@@ -518,7 +520,7 @@
     position: absolute;
     pointer-events: none;
     z-index: 0;
-    transform: rotate(-28deg);
+    transform: translate3d(0, 0, 0) rotate(-28deg);
 }
 .dark-lab-section::before {
     top: -62px;
@@ -897,7 +899,7 @@
     position: absolute;
     pointer-events: none;
     z-index: 0;
-    transform: rotate(-28deg);
+    transform: translate3d(0, 0, 0) rotate(-28deg);
 }
 .light-editorial::before {
     top: -64px;
@@ -1255,7 +1257,7 @@
     position: absolute;
     pointer-events: none;
     z-index: 0;
-    transform: rotate(-28deg);
+    transform: translate3d(0, 0, 0) rotate(-28deg);
 }
 .connect-section::before {
     bottom: -48px;

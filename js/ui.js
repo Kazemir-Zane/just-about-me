@@ -88,13 +88,20 @@ export function initScrollObservers() {
     const siteNav = document.getElementById('site-nav');
     const lightCanvasStart = document.getElementById('showcase');
 
-    if (siteNav && lightCanvasStart) {
+    if (siteNav && lightCanvasStart && !document.documentElement.classList.contains('gsap-active')) {
+        let ticking = false;
         const updateNavTheme = () => {
+            ticking = false;
             const top = lightCanvasStart.getBoundingClientRect().top;
             siteNav.classList.toggle('nav-light', top <= 140);
         };
+        const scheduleNavCheck = () => {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(updateNavTheme);
+        };
         updateNavTheme();
-        window.addEventListener('scroll', updateNavTheme, { passive: true });
-        window.addEventListener('resize', updateNavTheme, { passive: true });
+        window.addEventListener('scroll', scheduleNavCheck, { passive: true });
+        window.addEventListener('resize', scheduleNavCheck, { passive: true });
     }
 }

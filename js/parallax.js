@@ -20,13 +20,22 @@ export function initParallax() {
 
     const { gsap, ScrollTrigger, Lenis } = window;
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
     document.documentElement.classList.add('gsap-active');
 
     const lenis = new Lenis({
-        duration: 1.15,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        lerp: 0.1,
         smoothWheel: true,
-        touchMultiplier: 1.5
+        wheelMultiplier: 1,
+        touchMultiplier: 1.5,
+        prevent: (node) => {
+            if (node.closest('#rofi-list')) return true;
+            const term = node.closest('#term-output');
+            if (term && term.scrollHeight > term.clientHeight + 2) {
+                return document.activeElement === document.getElementById('term-input');
+            }
+            return false;
+        }
     });
 
     lenis.on('scroll', ScrollTrigger.update);
@@ -41,7 +50,7 @@ export function initParallax() {
         const el = typeof target === 'string' ? document.querySelector(target) : target;
         if (!el) return;
         const offset = id === '#overview' ? 0 : -90;
-        lenis.scrollTo(el, { offset, duration: 1.15 });
+        lenis.scrollTo(el, { offset, duration: 1.05 });
     }
 
     document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
@@ -55,6 +64,22 @@ export function initParallax() {
         });
     });
 
+    const siteNav = document.getElementById('site-nav');
+    const lightCanvasStart = document.getElementById('showcase');
+    if (siteNav && lightCanvasStart) {
+        const syncNavTheme = () => {
+            const top = lightCanvasStart.getBoundingClientRect().top;
+            siteNav.classList.toggle('nav-light', top <= 140);
+        };
+        syncNavTheme();
+        ScrollTrigger.create({
+            trigger: lightCanvasStart,
+            start: 'top 140px',
+            onEnter: () => siteNav.classList.add('nav-light'),
+            onLeaveBack: () => siteNav.classList.remove('nav-light')
+        });
+    }
+
     const mm = gsap.matchMedia();
 
     mm.add('(min-width: 768px)', () => {
@@ -62,7 +87,7 @@ export function initParallax() {
             trigger: '#overview',
             start: 'top top',
             end: 'bottom top',
-            scrub: 1
+            scrub: true
         };
 
         gsap.to('.hero-video', {
@@ -103,7 +128,7 @@ export function initParallax() {
                 trigger: '.marquee-wrapper',
                 start: 'top bottom',
                 end: 'bottom top',
-                scrub: 1
+                scrub: true
             }
         });
 
@@ -111,7 +136,7 @@ export function initParallax() {
             trigger: '.metrics-showcase',
             start: 'top bottom',
             end: 'bottom top',
-            scrub: 1
+            scrub: true
         };
 
         gsap.to('.metric-circle.white', {
@@ -139,7 +164,7 @@ export function initParallax() {
                 trigger: '.culture-monolith-grid',
                 start: 'top bottom',
                 end: 'bottom top',
-                scrub: 1
+                scrub: true
             }
         });
     });
@@ -158,11 +183,25 @@ export function initParallax() {
         }
     });
 
+    const lanyardCard = document.getElementById('lanyard-card');
+    if (lanyardCard) {
+        gsap.from(lanyardCard, {
+            opacity: 0,
+            duration: 0.65,
+            ease: 'power2.out',
+            clearProps: 'opacity',
+            scrollTrigger: {
+                trigger: '.culture-monolith-grid',
+                start: 'top 88%',
+                once: true
+            }
+        });
+    }
+
     const revealGroups = [
         { els: '.lab-grid > *', trigger: '.lab-grid', stagger: 0.1 },
         { els: '.editorial-split-head', trigger: '#culture', stagger: 0 },
         { els: '.index-block', trigger: '.culture-monolith-grid', stagger: 0.08 },
-        { els: '#lanyard-card', trigger: '.culture-monolith-grid', stagger: 0 },
         { els: '.arcade-highlights .genre-card', trigger: '.arcade-highlights', stagger: 0.08 },
         { els: '.vault-shell', trigger: '.vault-shell', stagger: 0 },
         { els: '.connect-outro-title', trigger: '#connect', stagger: 0 },
@@ -194,6 +233,11 @@ export function initParallax() {
             ScrollTrigger.refresh();
         }, 60);
     }
+
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(refreshScroll);
+    }
+    window.addEventListener('load', refreshScroll, { once: true });
 
     return {
         scrollToTarget,
