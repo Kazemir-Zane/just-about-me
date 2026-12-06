@@ -11,6 +11,7 @@ export function initPresence() {
 
     const spBox = document.getElementById('monolith-spotify-box');
     const spArt = document.getElementById('mono-sp-art');
+    const spIcon = document.getElementById('mono-sp-icon');
     const spSong = document.getElementById('mono-sp-song');
     const spArtist = document.getElementById('mono-sp-artist');
     const spFill = document.getElementById('sp-progress-fill');
@@ -20,6 +21,9 @@ export function initPresence() {
     const monolithCtaLabel = document.getElementById('monolith-cta-label');
 
     let spotifyTimestamps = null;
+    let gameStartTimestamp = null;
+    let gameBaseLabel = '';
+    let currentArtUrl = '';
 
     function fmtMs(ms) {
         const totalSec = Math.max(0, Math.floor(ms / 1000));
@@ -28,15 +32,69 @@ export function initPresence() {
         return `${m}:${String(s).padStart(2, '0')}`;
     }
 
-    function updateSpotifyProgress() {
-        if (!spotifyTimestamps || !spotifyTimestamps.start || !spotifyTimestamps.end) return;
-        const now = Date.now();
-        const total = Math.max(1, spotifyTimestamps.end - spotifyTimestamps.start);
-        const current = Math.min(total, Math.max(0, now - spotifyTimestamps.start));
-        const pct = Math.min(100, (current / total) * 100);
-        if (spFill) spFill.style.width = `${pct.toFixed(2)}%`;
-        if (spElapsed) spElapsed.textContent = fmtMs(current);
-        if (spDuration) spDuration.textContent = fmtMs(total);
+    function fmtElapsed(startMs) {
+        const diffSec = Math.max(0, Math.floor((Date.now() - startMs) / 1000));
+        const hours = Math.floor(diffSec / 3600);
+        const mins = Math.floor((diffSec % 3600) / 60);
+        if (hours > 0) return `${hours}h ${mins}m elapsed`;
+        if (mins > 0) return `${mins}m elapsed`;
+        return '<1m elapsed';
+    }
+
+    function resolveActivityAsset(activity) {
+        const raw = activity?.assets?.large_image;
+        if (!raw || typeof raw !== 'string') return null;
+        if (raw.startsWith('mp:external/')) {
+            return `https://media.discordapp.net/external/${raw.slice(12)}`;
+        }
+        if (raw.startsWith('mp:')) {
+            return `https://media.discordapp.net/${raw.slice(3)}`;
+        }
+        if (activity.application_id) {
+            return `https://cdn.discordapp.com/app-assets/${activity.application_id}/${raw}.png`;
+        }
+        return null;
+    }
+
+    function setActivityMedia(artUrl, iconClass) {
+        if (spIcon) {
+            spIcon.innerHTML = `<i class="${iconClass}"></i>`;
+        }
+        if (!artUrl || !spArt || !spBox) {
+            currentArtUrl = '';
+            if (spBox) spBox.classList.remove('has-art');
+            if (spArt) spArt.removeAttribute('src');
+            return;
+        }
+        if (artUrl === currentArtUrl && spArt.complete && spArt.naturalWidth > 0) {
+            spBox.classList.add('has-art');
+            return;
+        }
+        currentArtUrl = artUrl;
+        spBox.classList.remove('has-art');
+        spArt.onload = () => {
+            if (currentArtUrl === artUrl) spBox.classList.add('has-art');
+        };
+        spArt.onerror = () => {
+            if (currentArtUrl === artUrl) spBox.classList.remove('has-art');
+        };
+        spArt.src = artUrl;
+    }
+
+    function updateLiveTimers() {
+        if (spotifyTimestamps && spotifyTimestamps.start && spotifyTimestamps.end) {
+            const now = Date.now();
+            const total = Math.max(1, spotifyTimestamps.end - spotifyTimestamps.start);
+            const current = Math.min(total, Math.max(0, now - spotifyTimestamps.start));
+            const pct = Math.min(100, (current / total) * 100);
+            if (spFill) spFill.style.width = `${pct.toFixed(2)}%`;
+            if (spElapsed) spElapsed.textContent = fmtMs(current);
+            if (spDuration) spDuration.textContent = fmtMs(total);
+            return;
+        }
+        if (gameStartTimestamp && !gameBaseLabel && spArtist) {
+            spArtist.textContent = `Active session · ${fmtElapsed(gameStartTimestamp)}`;
+        }
     }
 
     async function syncLanyard() {
@@ -63,22 +121,30 @@ export function initPresence() {
             if (d.listening_to_spotify && d.spotify) {
                 const sp = d.spotify;
                 spotifyTimestamps = sp.timestamps || null;
+                gameStartTimestamp = null;
+                gameBaseLabel = '';
+
                 if (navPresenceDot) navPresenceDot.className = 'nav-presence-dot spotify';
                 if (navPresenceBtn) navPresenceBtn.title = `Spotify: ${sp.song} — ${sp.artist}`;
 
                 if (monolithDot) monolithDot.className = 'monolith-dot spotify';
                 if (monolithStatusText) monolithStatusText.textContent = 'SPOTIFY LIVE';
-                if (monolithSub) monolithSub.textContent = `Discord · ${status.toUpperCase()}`;
+                if (monolithSub) {
+                    monolithSub.textContent = nonSpotify ? `Playing ${nonSpotify.name}` : `Discord · ${status.toUpperCase()}`;
+                }
 
-                if (spBox) spBox.classList.add('live');
-                if (spArt) spArt.src = sp.album_art_url;
+                if (spBox) {
+                    spBox.classList.add('live');
+                    spBox.classList.remove('game-active');
+                }
+                setActivityMedia(sp.album_art_url || null, 'fab fa-spotify');
                 if (spSong) spSong.textContent = sp.song;
                 if (spArtist) spArtist.textContent = sp.artist;
 
                 if (monolithCta) monolithCta.href = sp.track_id ? `https://open.spotify.com/track/${sp.track_id}` : 'https://discord.gg/SxHNkeURdJ';
                 if (monolithCtaLabel) monolithCtaLabel.textContent = sp.track_id ? 'OPEN SPOTIFY' : 'JOIN DISCORD';
 
-                updateSpotifyProgress();
+                updateLiveTimers();
             } else {
                 spotifyTimestamps = null;
                 if (navPresenceDot) navPresenceDot.className = `nav-presence-dot ${status}`;
@@ -87,16 +153,36 @@ export function initPresence() {
                 if (spBox) spBox.classList.remove('live');
 
                 if (nonSpotify) {
+                    const detailParts = [nonSpotify.details, nonSpotify.state].filter(Boolean);
+                    gameBaseLabel = detailParts.join(' · ');
+                    gameStartTimestamp = nonSpotify.timestamps && nonSpotify.timestamps.start ? nonSpotify.timestamps.start : null;
+
+                    if (spBox) spBox.classList.add('game-active');
+                    setActivityMedia(resolveActivityAsset(nonSpotify), 'fas fa-gamepad');
+
                     if (navPresenceBtn) navPresenceBtn.title = `Playing ${nonSpotify.name}`;
                     if (monolithSub) monolithSub.textContent = `Playing ${nonSpotify.name}`;
                     if (spSong) spSong.textContent = nonSpotify.name;
-                    if (spArtist) spArtist.textContent = nonSpotify.details || 'Active Discord session';
+                    if (spArtist) {
+                        spArtist.textContent = gameBaseLabel
+                            || (gameStartTimestamp ? `Active session · ${fmtElapsed(gameStartTimestamp)}` : 'Active Discord session');
+                    }
                 } else if (customStatus && customStatus.state) {
+                    gameStartTimestamp = null;
+                    gameBaseLabel = '';
+                    if (spBox) spBox.classList.remove('game-active', 'has-art');
+                    setActivityMedia(null, 'fab fa-spotify');
+
                     if (navPresenceBtn) navPresenceBtn.title = customStatus.state;
                     if (monolithSub) monolithSub.textContent = customStatus.state;
                     if (spSong) spSong.textContent = 'Spotify Standby';
                     if (spArtist) spArtist.textContent = customStatus.state;
                 } else {
+                    gameStartTimestamp = null;
+                    gameBaseLabel = '';
+                    if (spBox) spBox.classList.remove('game-active', 'has-art');
+                    setActivityMedia(null, 'fab fa-spotify');
+
                     const label = status === 'offline' ? 'Offline · Sumatera Utara' : 'Arch Linux · Hyprland';
                     if (navPresenceBtn) navPresenceBtn.title = `Discord ${status}: ${label}`;
                     if (monolithSub) monolithSub.textContent = label;
@@ -109,6 +195,10 @@ export function initPresence() {
             }
         } catch (_) {
             spotifyTimestamps = null;
+            gameStartTimestamp = null;
+            gameBaseLabel = '';
+            if (spBox) spBox.classList.remove('live', 'game-active', 'has-art');
+            setActivityMedia(null, 'fab fa-spotify');
             if (navPresenceDot) navPresenceDot.className = 'nav-presence-dot';
             if (monolithStatusText) monolithStatusText.textContent = 'STANDBY';
             if (monolithSub) monolithSub.textContent = 'Sumatera Utara, ID';
@@ -117,5 +207,5 @@ export function initPresence() {
 
     syncLanyard();
     setInterval(syncLanyard, 15000);
-    setInterval(updateSpotifyProgress, 1000);
+    setInterval(updateLiveTimers, 1000);
 }

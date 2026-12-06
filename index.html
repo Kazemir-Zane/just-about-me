@@ -14,6 +14,7 @@
     <meta property="og:type" content="website">
 
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230A0A0A'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23E11D2E'/%3E%3C/svg%3E" type="image/svg+xml">
+    <link rel="preload" as="image" href="image.jpg" fetchpriority="high">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -112,7 +113,7 @@
                         <div class="hero-portrait-stage" id="hero-portrait-stage" title="Cycle portrait metadata">
                             <div class="hero-portrait-frame">
                                 <div class="portrait-flash"></div>
-                                <img src="image.jpg" alt="Pria Andara Mirza" class="hero-portrait-img" onerror="this.src='https://i.ibb.co.com/b5gT9tsr/IMG-20260428-180252.jpg'">
+                                <img src="image.jpg" alt="Pria Andara Mirza" class="hero-portrait-img" width="560" height="750" fetchpriority="high" decoding="async">
                             </div>
                             <div class="portrait-footer">
                                 <span id="portrait-caption">SUMATERA UTARA · ID</span>
@@ -390,7 +391,7 @@
                             </div>
 
                             <div class="monolith-profile">
-                                <img src="image.jpg" alt="Discord Avatar" class="monolith-avatar" id="monolith-avatar" onerror="this.src='https://i.ibb.co.com/b5gT9tsr/IMG-20260428-180252.jpg'">
+                                <img src="image.jpg" alt="Discord Avatar" class="monolith-avatar" id="monolith-avatar" width="48" height="48" loading="lazy" decoding="async">
                                 <div>
                                     <div class="monolith-user" id="monolith-username">KAZEMIR-ZANE</div>
                                     <div class="monolith-sub" id="monolith-sub">Connecting Discord...</div>
@@ -399,8 +400,8 @@
 
                             <div class="monolith-spotify-box" id="monolith-spotify-box">
                                 <div class="mono-sp-row">
-                                    <img class="mono-sp-art" id="mono-sp-art" alt="Spotify cover">
-                                    <div class="mono-sp-icon"><i class="fab fa-spotify"></i></div>
+                                    <img class="mono-sp-art" id="mono-sp-art" alt="Activity cover">
+                                    <div class="mono-sp-icon" id="mono-sp-icon"><i class="fab fa-spotify"></i></div>
                                     <div class="mono-sp-info">
                                         <div class="mono-sp-song" id="mono-sp-song">Spotify Standby</div>
                                         <div class="mono-sp-artist" id="mono-sp-artist">Waiting for live track</div>
