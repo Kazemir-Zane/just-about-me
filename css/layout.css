@@ -495,11 +495,17 @@
 
 .dark-lab-section {
     background-color: var(--dark-bg);
-    background-image: repeating-linear-gradient(
-        -45deg,
-        transparent 0 46px,
-        rgba(255, 255, 255, 0.022) 46px 47px
-    );
+    background-image:
+        repeating-linear-gradient(
+            -45deg,
+            transparent 0 43px,
+            rgba(255, 255, 255, 0.045) 43px 44px
+        ),
+        repeating-linear-gradient(
+            -45deg,
+            transparent 0 175px,
+            rgba(225, 29, 46, 0.14) 175px 176px
+        );
     color: var(--dark-ink);
     padding: 56px clamp(16px, 4vw, 48px) 92px;
     position: relative;
@@ -513,38 +519,40 @@
     pointer-events: none;
     z-index: 0;
     transform: rotate(-28deg);
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
 }
 .dark-lab-section::before {
-    top: -64px;
-    right: -130px;
-    width: 640px;
-    height: 230px;
+    top: -62px;
+    right: -135px;
+    width: 420px;
+    height: 175px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 52%, #000 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 52%, #000 100%);
     background: linear-gradient(
         180deg,
-        transparent 0 18%,
-        rgba(225, 29, 46, 0.16) 18% 34%,
-        transparent 34% 44%,
-        rgba(255, 255, 255, 0.06) 44% 56%,
-        transparent 56% 65%,
-        rgba(225, 29, 46, 0.11) 65% 73%,
-        transparent 73% 100%
+        transparent 0 14%,
+        rgba(225, 29, 46, 0.9) 14% 34%,
+        #0A0A0A 34% 43%,
+        rgba(255, 255, 255, 0.88) 43% 56%,
+        #0A0A0A 56% 65%,
+        rgba(225, 29, 46, 0.9) 65% 75%,
+        transparent 75% 100%
     );
 }
 .dark-lab-section::after {
-    bottom: -52px;
-    left: -150px;
-    width: 580px;
-    height: 210px;
+    bottom: -44px;
+    left: -135px;
+    width: 500px;
+    height: 195px;
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 58%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, #000 58%, transparent 100%);
     background: linear-gradient(
         180deg,
-        transparent 0 20%,
-        rgba(255, 255, 255, 0.05) 20% 34%,
-        transparent 34% 44%,
-        rgba(225, 29, 46, 0.15) 44% 60%,
-        transparent 60% 70%,
-        rgba(255, 255, 255, 0.035) 70% 78%,
+        transparent 0 16%,
+        rgba(255, 255, 255, 0.86) 16% 32%,
+        #0A0A0A 32% 41%,
+        rgba(225, 29, 46, 0.9) 41% 61%,
+        #0A0A0A 61% 70%,
+        rgba(255, 255, 255, 0.3) 70% 78%,
         transparent 78% 100%
     );
 }
@@ -866,11 +874,17 @@
 
 .light-editorial {
     background-color: var(--light-bg);
-    background-image: repeating-linear-gradient(
-        -45deg,
-        transparent 0 48px,
-        rgba(10, 10, 10, 0.026) 48px 49px
-    );
+    background-image:
+        repeating-linear-gradient(
+            -45deg,
+            transparent 0 41px,
+            rgba(10, 10, 10, 0.055) 41px 42px
+        ),
+        repeating-linear-gradient(
+            -45deg,
+            transparent 0 167px,
+            rgba(225, 29, 46, 0.11) 167px 168px
+        );
     color: var(--light-ink);
     padding: 48px clamp(16px, 4vw, 48px) 84px;
     position: relative;
@@ -884,39 +898,41 @@
     pointer-events: none;
     z-index: 0;
     transform: rotate(-28deg);
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
 }
 .light-editorial::before {
-    top: -42px;
+    top: -64px;
     right: -120px;
-    width: 660px;
-    height: 240px;
+    width: 470px;
+    height: 215px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 46%, #000 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 46%, #000 100%);
     background: linear-gradient(
         180deg,
-        transparent 0 16%,
-        rgba(10, 10, 10, 0.07) 16% 32%,
-        transparent 32% 42%,
-        rgba(225, 29, 46, 0.14) 42% 56%,
-        transparent 56% 66%,
-        rgba(10, 10, 10, 0.05) 66% 74%,
-        transparent 74% 100%
+        transparent 0 14%,
+        #0A0A0A 14% 34%,
+        #FFFFFF 34% 43%,
+        #E11D2E 43% 62%,
+        #FFFFFF 62% 71%,
+        #1E1E1E 71% 79%,
+        transparent 79% 100%
     );
 }
 .light-editorial::after {
-    top: 47%;
-    left: -155px;
-    width: 600px;
-    height: 220px;
+    top: 44%;
+    left: -145px;
+    width: 520px;
+    height: 205px;
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 54%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, #000 54%, transparent 100%);
     background: linear-gradient(
         180deg,
-        transparent 0 18%,
-        rgba(225, 29, 46, 0.13) 18% 34%,
-        transparent 34% 44%,
-        rgba(10, 10, 10, 0.075) 44% 58%,
-        transparent 58% 68%,
-        rgba(225, 29, 46, 0.08) 68% 76%,
-        transparent 76% 100%
+        transparent 0 15%,
+        #E11D2E 15% 35%,
+        #FFFFFF 35% 44%,
+        #0A0A0A 44% 62%,
+        #FFFFFF 62% 71%,
+        #E11D2E 71% 79%,
+        transparent 79% 100%
     );
 }
 
@@ -1215,11 +1231,17 @@
 
 .connect-section {
     background-color: var(--light-bg);
-    background-image: repeating-linear-gradient(
-        -45deg,
-        transparent 0 48px,
-        rgba(10, 10, 10, 0.024) 48px 49px
-    );
+    background-image:
+        repeating-linear-gradient(
+            -45deg,
+            transparent 0 41px,
+            rgba(10, 10, 10, 0.05) 41px 42px
+        ),
+        repeating-linear-gradient(
+            -45deg,
+            transparent 0 167px,
+            rgba(225, 29, 46, 0.10) 167px 168px
+        );
     color: var(--light-ink);
     padding: 20px clamp(16px, 4vw, 48px) 64px;
     border-top: 2px solid var(--light-ink);
@@ -1227,27 +1249,46 @@
     overflow: hidden;
     isolation: isolate;
 }
-.connect-section::before {
+.connect-section::before,
+.connect-section::after {
     content: '';
     position: absolute;
-    bottom: -54px;
-    right: -130px;
-    width: 540px;
-    height: 195px;
     pointer-events: none;
     z-index: 0;
     transform: rotate(-28deg);
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+}
+.connect-section::before {
+    bottom: -48px;
+    right: -96px;
+    width: 680px;
+    height: 225px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 38%, #000 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 38%, #000 100%);
+    background: linear-gradient(
+        180deg,
+        transparent 0 15%,
+        #0A0A0A 15% 35%,
+        #FFFFFF 35% 44%,
+        #E11D2E 44% 62%,
+        #FFFFFF 62% 71%,
+        #0A0A0A 71% 79%,
+        transparent 79% 100%
+    );
+}
+.connect-section::after {
+    top: -36px;
+    left: -110px;
+    width: 520px;
+    height: 175px;
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 58%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, #000 58%, transparent 100%);
     background: linear-gradient(
         180deg,
         transparent 0 18%,
-        rgba(10, 10, 10, 0.065) 18% 34%,
-        transparent 34% 44%,
-        rgba(225, 29, 46, 0.14) 44% 58%,
-        transparent 58% 68%,
-        rgba(10, 10, 10, 0.045) 68% 76%,
-        transparent 76% 100%
+        #E11D2E 18% 36%,
+        #FFFFFF 36% 46%,
+        #0A0A0A 46% 64%,
+        transparent 64% 100%
     );
 }
 
@@ -1600,9 +1641,10 @@
     .dark-lab-section::after,
     .light-editorial::before,
     .light-editorial::after,
-    .connect-section::before {
-        width: 340px;
-        height: 150px;
-        opacity: 0.78;
+    .connect-section::before,
+    .connect-section::after {
+        width: 310px;
+        height: 138px;
+        opacity: 0.65;
     }
 }
