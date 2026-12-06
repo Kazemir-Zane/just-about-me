@@ -141,26 +141,6 @@ export function initParallax() {
             }
         });
 
-        document.querySelectorAll('.bg-ribbon-parallax').forEach((layer) => {
-            const dir = Number(layer.dataset.dir || 1);
-            const section = layer.closest('section');
-            if (!section) return;
-            gsap.fromTo(
-                layer,
-                { xPercent: dir * -12 },
-                {
-                    xPercent: dir * 12,
-                    ease: 'none',
-                    scrollTrigger: {
-                        trigger: section,
-                        start: 'top bottom',
-                        end: 'bottom top',
-                        scrub: true
-                    }
-                }
-            );
-        });
-
         const metricsTrigger = {
             trigger: '.metrics-showcase',
             start: 'top bottom',

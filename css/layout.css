@@ -497,203 +497,74 @@
 
 .dark-lab-section {
     background-color: var(--dark-bg);
-    background-image:
-        repeating-linear-gradient(
-            -45deg,
-            transparent 0 43px,
-            rgba(255, 255, 255, 0.045) 43px 44px
-        ),
-        repeating-linear-gradient(
-            -45deg,
-            transparent 0 175px,
-            rgba(225, 29, 46, 0.14) 175px 176px
-        );
     color: var(--dark-ink);
     padding: 56px clamp(16px, 4vw, 48px) 92px;
     position: relative;
     overflow: hidden;
     isolation: isolate;
 }
-.bg-ribbon {
-    position: absolute;
-    pointer-events: none;
-    z-index: 0;
-    transform: translate3d(0, 0, 0) rotate(-28deg);
-    overflow: hidden;
-}
-.bg-ribbon-parallax {
-    width: 100%;
-    height: 100%;
-    will-change: transform;
-}
-.bg-ribbon-bars {
-    position: relative;
-    width: 130%;
-    height: 100%;
-    margin-left: -15%;
-    will-change: transform;
-    animation: ribbonDrift 11s ease-in-out infinite alternate;
-}
-.bg-ribbon-bars::after {
+.dark-lab-section::before,
+.light-editorial::before,
+.connect-section::before {
     content: '';
     position: absolute;
-    inset: 0;
-    background: linear-gradient(105deg, transparent 36%, rgba(255, 255, 255, 0.28) 50%, transparent 64%);
-    animation: ribbonSheen 8.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    inset: -64px;
+    pointer-events: none;
+    z-index: 0;
+    background-repeat: repeat;
+    background-size: 48px 48px;
+    will-change: transform;
+    animation: zzzStripeMove 3.2s linear infinite;
 }
-.bg-ribbon.dark-tr {
-    top: -62px;
-    right: -135px;
-    width: 420px;
-    height: 175px;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 52%, #000 100%);
-    mask-image: linear-gradient(90deg, transparent 0%, #000 52%, #000 100%);
+.dark-lab-section::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M-24 24L24-24M-24 72L72-24M24 72L72 24' stroke='%23ffffff' stroke-opacity='0.042' stroke-width='9' fill='none'/%3E%3C/svg%3E");
 }
-.bg-ribbon.dark-tr .bg-ribbon-bars {
-    background: linear-gradient(
-        180deg,
-        transparent 0 14%,
-        rgba(225, 29, 46, 0.9) 14% 34%,
-        #0A0A0A 34% 43%,
-        rgba(255, 255, 255, 0.88) 43% 56%,
-        #0A0A0A 56% 65%,
-        rgba(225, 29, 46, 0.9) 65% 75%,
-        transparent 75% 100%
-    );
+.light-editorial::before,
+.connect-section::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M-24 24L24-24M-24 72L72-24M24 72L72 24' stroke='%230a0a0a' stroke-opacity='0.045' stroke-width='9' fill='none'/%3E%3C/svg%3E");
 }
-.bg-ribbon.dark-bl {
-    bottom: -44px;
-    left: -135px;
-    width: 500px;
-    height: 195px;
-    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 58%, transparent 100%);
-    mask-image: linear-gradient(90deg, #000 0%, #000 58%, transparent 100%);
+@keyframes zzzStripeMove {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-48px, 0, 0); }
 }
-.bg-ribbon.dark-bl .bg-ribbon-bars {
-    animation-delay: -4s;
-    background: linear-gradient(
-        180deg,
-        transparent 0 16%,
-        rgba(255, 255, 255, 0.86) 16% 32%,
-        #0A0A0A 32% 41%,
-        rgba(225, 29, 46, 0.9) 41% 61%,
-        #0A0A0A 61% 70%,
-        rgba(255, 255, 255, 0.3) 70% 78%,
-        transparent 78% 100%
-    );
+.marquee-wrapper::before,
+.marquee-wrapper::after,
+.terminal-card .term-bar::before,
+.monolith-card::before,
+.light-editorial .vault-shell::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: -48px;
+    pointer-events: none;
+    background-repeat: repeat;
+    background-size: 24px 24px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%230A0A0A'/%3E%3Cpath d='M-12 12L12-12M-12 36L36-12M12 36L36 12' stroke='%23E11D2E' stroke-width='7' fill='none'/%3E%3C/svg%3E");
+    will-change: transform;
+    animation: zzzHazardMove 1.1s linear infinite;
 }
-.bg-ribbon.light-tr {
-    top: -64px;
-    right: -152px;
-    width: 455px;
-    height: 215px;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 54%, #000 100%);
-    mask-image: linear-gradient(90deg, transparent 0%, #000 54%, #000 100%);
+.marquee-wrapper::before { top: 0; height: 6px; z-index: 3; }
+.marquee-wrapper::after { bottom: 0; height: 6px; z-index: 3; animation-direction: reverse; }
+.terminal-card .term-bar { position: relative; overflow: hidden; padding-top: 15px; }
+.terminal-card .term-bar::before { top: 0; height: 4px; z-index: 2; }
+.monolith-card::before { top: 0; height: 5px; z-index: 2; }
+.light-editorial .vault-shell { position: relative; overflow: hidden; padding-top: 27px; }
+.light-editorial .vault-shell::before { top: 0; height: 5px; z-index: 2; }
+@keyframes zzzHazardMove {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-24px, 0, 0); }
 }
-.bg-ribbon.light-tr .bg-ribbon-bars {
-    animation-delay: -1.5s;
-    background: linear-gradient(
-        180deg,
-        transparent 0 14%,
-        #0A0A0A 14% 34%,
-        #FFFFFF 34% 43%,
-        #E11D2E 43% 62%,
-        #FFFFFF 62% 71%,
-        #1E1E1E 71% 79%,
-        transparent 79% 100%
-    );
-}
-.bg-ribbon.light-ml {
-    top: 44%;
-    left: -145px;
-    width: 520px;
-    height: 205px;
-    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 54%, transparent 100%);
-    mask-image: linear-gradient(90deg, #000 0%, #000 54%, transparent 100%);
-}
-.bg-ribbon.light-ml .bg-ribbon-bars {
-    animation-delay: -5.5s;
-    background: linear-gradient(
-        180deg,
-        transparent 0 15%,
-        #E11D2E 15% 35%,
-        #FFFFFF 35% 44%,
-        #0A0A0A 44% 62%,
-        #FFFFFF 62% 71%,
-        #E11D2E 71% 79%,
-        transparent 79% 100%
-    );
-}
-.bg-ribbon.light-br {
-    bottom: -46px;
-    right: -125px;
-    width: 480px;
-    height: 190px;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 48%, #000 100%);
-    mask-image: linear-gradient(90deg, transparent 0%, #000 48%, #000 100%);
-}
-.bg-ribbon.light-br .bg-ribbon-bars {
-    animation-delay: -2.5s;
-    background: linear-gradient(
-        180deg,
-        transparent 0 16%,
-        #0A0A0A 16% 34%,
-        #FFFFFF 34% 44%,
-        #E11D2E 44% 62%,
-        #FFFFFF 62% 71%,
-        #1E1E1E 71% 79%,
-        transparent 79% 100%
-    );
-}
-.bg-ribbon.connect-tl {
-    top: -36px;
-    left: -110px;
-    width: 500px;
-    height: 170px;
-    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 56%, transparent 100%);
-    mask-image: linear-gradient(90deg, #000 0%, #000 56%, transparent 100%);
-}
-.bg-ribbon.connect-tl .bg-ribbon-bars {
-    animation-delay: -6.5s;
-    background: linear-gradient(
-        180deg,
-        transparent 0 18%,
-        #E11D2E 18% 36%,
-        #FFFFFF 36% 46%,
-        #0A0A0A 46% 64%,
-        transparent 64% 100%
-    );
-}
-.bg-ribbon.connect-br {
-    bottom: -48px;
-    right: -96px;
-    width: 620px;
-    height: 215px;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 40%, #000 100%);
-    mask-image: linear-gradient(90deg, transparent 0%, #000 40%, #000 100%);
-}
-.bg-ribbon.connect-br .bg-ribbon-bars {
-    animation-delay: -3.5s;
-    background: linear-gradient(
-        180deg,
-        transparent 0 15%,
-        #0A0A0A 15% 35%,
-        #FFFFFF 35% 44%,
-        #E11D2E 44% 62%,
-        #FFFFFF 62% 71%,
-        #0A0A0A 71% 79%,
-        transparent 79% 100%
-    );
-}
-@keyframes ribbonDrift {
-    0% { transform: translate3d(-14px, -4px, 0); }
-    100% { transform: translate3d(18px, 5px, 0); }
-}
-@keyframes ribbonSheen {
-    0% { transform: translate3d(-120%, 0, 0); opacity: 0; }
-    18% { opacity: 1; }
-    46% { transform: translate3d(140%, 0, 0); opacity: 0; }
-    100% { transform: translate3d(140%, 0, 0); opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+    .dark-lab-section::before,
+    .light-editorial::before,
+    .connect-section::before,
+    .marquee-wrapper::before,
+    .marquee-wrapper::after,
+    .terminal-card .term-bar::before,
+    .monolith-card::before,
+    .light-editorial .vault-shell::before {
+        animation: none !important;
+    }
 }
 .dark-lab-section > .container,
 .light-editorial > .container,
@@ -1019,17 +890,6 @@
 
 .light-editorial {
     background-color: var(--light-bg);
-    background-image:
-        repeating-linear-gradient(
-            -45deg,
-            transparent 0 41px,
-            rgba(10, 10, 10, 0.055) 41px 42px
-        ),
-        repeating-linear-gradient(
-            -45deg,
-            transparent 0 167px,
-            rgba(225, 29, 46, 0.11) 167px 168px
-        );
     color: var(--light-ink);
     padding: 48px clamp(16px, 4vw, 48px) 84px;
     position: relative;
@@ -1158,11 +1018,13 @@
     background: #0D0D0D;
     color: #FFFFFF;
     border: 2px solid #0A0A0A;
-    padding: 20px;
+    padding: 24px 20px 20px;
     box-shadow: 10px 10px 0 var(--crimson);
     display: flex;
     flex-direction: column;
     gap: 16px;
+    position: relative;
+    overflow: hidden;
     will-change: transform;
 }
 
@@ -1333,17 +1195,6 @@
 
 .connect-section {
     background-color: var(--light-bg);
-    background-image:
-        repeating-linear-gradient(
-            -45deg,
-            transparent 0 41px,
-            rgba(10, 10, 10, 0.05) 41px 42px
-        ),
-        repeating-linear-gradient(
-            -45deg,
-            transparent 0 167px,
-            rgba(225, 29, 46, 0.10) 167px 168px
-        );
     color: var(--light-ink);
     padding: 20px clamp(16px, 4vw, 48px) 64px;
     border-top: 2px solid var(--light-ink);
@@ -1695,11 +1546,5 @@
     .dock-link.active {
         background: var(--crimson);
         color: #FFFFFF;
-    }
-
-    .bg-ribbon {
-        width: 300px !important;
-        height: 132px !important;
-        opacity: 0.65;
     }
 }
