@@ -16,13 +16,13 @@ export function initAudio(showToast) {
             bgMusic.play()
                 .then(() => {
                     syncAudioUI(true);
-                    showToast('🎵 LO-FI TAPE: ON (Tea Time — 샛별)', 2000);
+                    showToast('AUDIO ON · AMBIENT LOOP', 2000);
                 })
-                .catch(() => showToast('Tap audio button again to play'));
+                .catch(() => showToast('CLICK AUDIO TOGGLE AGAIN TO PLAY'));
         } else {
             bgMusic.pause();
             syncAudioUI(false);
-            showToast('⏸ LO-FI TAPE: PAUSED', 1600);
+            showToast('AUDIO PAUSED', 1600);
         }
     }
 

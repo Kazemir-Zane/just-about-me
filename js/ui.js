@@ -12,7 +12,7 @@ export function createToast() {
 }
 
 export function initHeroInteractions(showToast) {
-    const aliases = ['KAZEMIR-ZANE', 'MIRZA', 'EJA', 'ADRIAYAN VIN', 'ZANE [MEOW]', 'NADRIAYAN#MIRZA', 'IJA'];
+    const aliases = ['KAZEMIR-ZANE', 'PRIA ANDARA MIRZA', 'NADRIAYAN#MIRZA', 'MIRZA.IS-A.DEV'];
     let aliasIndex = 0;
     const aliasBtn = document.getElementById('alias-btn');
     const aliasText = document.getElementById('alias-text');
@@ -30,10 +30,10 @@ export function initHeroInteractions(showToast) {
             const riot = 'NAdriayan#Mirza';
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(riot)
-                    .then(() => showToast('🎯 COPIED: NAdriayan#Mirza'))
-                    .catch(() => showToast('🎯 RIOT ID: NAdriayan#Mirza'));
+                    .then(() => showToast('COPIED · NAdriayan#Mirza'))
+                    .catch(() => showToast('RIOT ID · NAdriayan#Mirza'));
             } else {
-                showToast('🎯 RIOT ID: NAdriayan#Mirza');
+                showToast('RIOT ID · NAdriayan#Mirza');
             }
         });
     }
@@ -41,7 +41,7 @@ export function initHeroInteractions(showToast) {
     const shutterSfx = new Audio('shutter.mp3');
     const portraitStage = document.getElementById('hero-portrait-stage');
     const portraitCaption = document.getElementById('portrait-caption');
-    const captions = ["THAT'S ME!", 'SUMUT · ID', 'ARCH BTW', 'CAELESTIA', 'MEOW 🐾'];
+    const captions = ['SUMATERA UTARA · ID', 'KAZEMIR-ZANE', 'SYSTEMS · AI', 'MIRZA.IS-A.DEV'];
     let capIdx = 0;
 
     if (portraitStage && portraitCaption) {

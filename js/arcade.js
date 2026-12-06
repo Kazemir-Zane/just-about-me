@@ -180,7 +180,7 @@ export function initArcade(showToast, onLayoutChange = () => {}) {
         if (!pickBanner || !pickCoverWrap || !pickTitle || !pickTag || !pickKickerText || !pickSteamLink) return;
         pickBanner.classList.add('visible');
         pickBanner.classList.toggle('shuffling', !finalPick);
-        pickKickerText.textContent = finalPick ? "tonight's random pick" : 'rolling library...';
+        pickKickerText.textContent = finalPick ? 'selected title' : 'selecting title...';
         pickTitle.textContent = item.name;
         pickTag.textContent = item.tag || 'game';
 
@@ -226,7 +226,7 @@ export function initArcade(showToast, onLayoutChange = () => {}) {
                 }
                 if (pickRerollBtn) pickRerollBtn.disabled = false;
                 renderPickedSpotlight(chosen, true);
-                showToast(`🎲 TONIGHT'S PICK: ${chosen.name.toUpperCase()}`);
+                showToast(`SELECTED · ${chosen.name.toUpperCase()}`);
             }
         }, 75);
     }

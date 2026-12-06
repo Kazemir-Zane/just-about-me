@@ -28,11 +28,11 @@ export function initConnect(showToast) {
                 body: JSON.stringify({ pesan: message })
             });
             if (!res.ok) throw new Error(res.status);
-            showToast('🕊️ ANONYMOUS NOTE DELIVERED!');
+            showToast('MESSAGE DELIVERED');
             secretInput.value = '';
             secretCounter.textContent = '0 / 500';
         } catch (_) {
-            showToast('😥 FAILED TO DELIVER — TRY AGAIN');
+            showToast('DELIVERY FAILED — RETRY');
         } finally {
             secretSubmitBtn.disabled = false;
             secretSubmitBtn.innerHTML = '<span>SEND NOTE</span><i class="fas fa-arrow-up-right-from-square"></i>';

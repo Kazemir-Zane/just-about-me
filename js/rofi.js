@@ -11,16 +11,16 @@ export function initRofi({ toggleAudio, runCommand, pickRandomGame, scrollToTarg
     let rofiIdx = 0;
 
     const rofiActions = [
-        { label: 'Jump to Hero Poster', hint: '#overview', icon: 'fas fa-bolt', run: () => scrollToTarget('#overview') },
-        { label: 'Jump to Metrics & Fish Terminal', hint: '#lab', icon: 'fas fa-terminal', run: () => scrollToTarget('#lab') },
-        { label: 'Jump to Editorial Showcase & Lanyard', hint: '#culture', icon: 'fas fa-layer-group', run: () => scrollToTarget('#culture') },
-        { label: 'Jump to Arcade & Game Vault', hint: '#arcade', icon: 'fas fa-gamepad', run: () => scrollToTarget('#arcade') },
-        { label: 'Pick a Random Playable Game', hint: 'arcade', icon: 'fas fa-dice', run: () => { scrollToTarget('#arcade'); setTimeout(pickRandomGame, 420); } },
-        { label: 'Write Anonymous Secret Note', hint: '#connect', icon: 'fas fa-paper-plane', run: () => { scrollToTarget('#connect'); if (secretInput) setTimeout(() => secretInput.focus(), 520); } },
-        { label: 'Toggle Background Lo-Fi (lagu.mp3)', hint: 'audio', icon: 'fas fa-music', run: toggleAudio },
-        { label: 'Copy Valorant Riot ID (NAdriayan#Mirza)', hint: 'clipboard', icon: 'fas fa-crosshairs', run: () => { if (copyRiotBtn) copyRiotBtn.click(); } },
-        { label: 'Run: ollama list in Shell', hint: 'terminal', icon: 'fas fa-microchip', run: () => { scrollToTarget('#lab'); runCommand('ollama list'); } },
-        { label: 'Run: meow in Shell', hint: 'easter egg', icon: 'fas fa-paw', run: () => { scrollToTarget('#lab'); runCommand('meow'); } }
+        { label: 'Jump to Overview', hint: '#overview', icon: 'fas fa-bolt', run: () => scrollToTarget('#overview') },
+        { label: 'Jump to Lab & Fish Terminal', hint: '#lab', icon: 'fas fa-terminal', run: () => scrollToTarget('#lab') },
+        { label: 'Jump to Telemetry & Culture', hint: '#culture', icon: 'fas fa-layer-group', run: () => scrollToTarget('#culture') },
+        { label: 'Jump to Arcade Vault', hint: '#arcade', icon: 'fas fa-gamepad', run: () => scrollToTarget('#arcade') },
+        { label: 'Select Random Title', hint: 'arcade', icon: 'fas fa-dice', run: () => { scrollToTarget('#arcade'); setTimeout(pickRandomGame, 420); } },
+        { label: 'Send Direct Note', hint: '#connect', icon: 'fas fa-paper-plane', run: () => { scrollToTarget('#connect'); if (secretInput) setTimeout(() => secretInput.focus(), 520); } },
+        { label: 'Toggle Ambient Audio', hint: 'audio', icon: 'fas fa-music', run: toggleAudio },
+        { label: 'Copy Riot ID (NAdriayan#Mirza)', hint: 'clipboard', icon: 'fas fa-crosshairs', run: () => { if (copyRiotBtn) copyRiotBtn.click(); } },
+        { label: 'Execute: ollama list', hint: 'terminal', icon: 'fas fa-microchip', run: () => { scrollToTarget('#lab'); runCommand('ollama list'); } },
+        { label: 'Execute: projects', hint: 'terminal', icon: 'fas fa-code-branch', run: () => { scrollToTarget('#lab'); runCommand('projects'); } }
     ];
 
     function renderRofi(query = '') {

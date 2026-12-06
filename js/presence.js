@@ -97,11 +97,11 @@ export function initPresence() {
                     if (spSong) spSong.textContent = 'Spotify Standby';
                     if (spArtist) spArtist.textContent = customStatus.state;
                 } else {
-                    const label = status === 'offline' ? 'AFK · Sumatera Utara' : 'Arch Linux + Hyprland';
+                    const label = status === 'offline' ? 'Offline · Sumatera Utara' : 'Arch Linux · Hyprland';
                     if (navPresenceBtn) navPresenceBtn.title = `Discord ${status}: ${label}`;
                     if (monolithSub) monolithSub.textContent = label;
                     if (spSong) spSong.textContent = 'Spotify Standby';
-                    if (spArtist) spArtist.textContent = 'Liquid DnB / Lo-Fi ready';
+                    if (spArtist) spArtist.textContent = 'Standby · No active track';
                 }
 
                 if (monolithCta) monolithCta.href = 'https://discord.gg/SxHNkeURdJ';
