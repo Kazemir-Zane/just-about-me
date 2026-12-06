@@ -71,7 +71,7 @@ export function initParallax() {
             scrollTrigger: heroTrigger
         });
 
-        gsap.to('#hero-wordmark', {
+        gsap.to(['#hero-wordmark', '#hero-wordmark-front'], {
             yPercent: 12,
             scale: 1.04,
             ease: 'none',
