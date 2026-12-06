@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>MIRZA // Systems, Local AI &amp; Digital Craft</title>
+
+    <meta name="description" content="Pria Andara Mirza (Kazemir-Zane) — Computer Systems student at UNPAB, Arch Linux & Hyprland enthusiast, local AI tinkerer, remote ops manager, and gamer from Sumatera Utara, Indonesia.">
+    <meta name="theme-color" content="#0A0A0A">
+
+    <meta property="og:title" content="MIRZA // mirza.is-a.dev">
+    <meta property="og:description" content="Arch Linux, Hyprland, Local LLMs (Ollama), Remote Ops, PC Tuning &amp; Gaming.">
+    <meta property="og:url" content="https://mirza.is-a.dev/">
+    <meta property="og:type" content="website">
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230A0A0A'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23E11D2E'/%3E%3C/svg%3E" type="image/svg+xml">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/terminal.css">
+    <link rel="stylesheet" href="css/arcade.css">
+</head>
+<body>
+    <audio id="bg-music" loop><source src="lagu.mp3" type="audio/mpeg"></audio>
+    <div class="toast" id="toast"></div>
+
+    <header class="site-nav" id="site-nav">
+        <a href="#overview" class="nav-brand">
+            <span>MIRZA</span>
+            <span class="nav-brand-dot"></span>
+            <span>DEV</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+            <a href="#overview" class="nav-link active" data-section="overview">OVERVIEW</a>
+            <span class="nav-sep">·</span>
+            <a href="#lab" class="nav-link" data-section="lab">LAB</a>
+            <span class="nav-sep">·</span>
+            <a href="#culture" class="nav-link" data-section="culture">CULTURE</a>
+            <span class="nav-sep">·</span>
+            <a href="#arcade" class="nav-link" data-section="arcade">ARCADE</a>
+            <span class="nav-sep">·</span>
+            <a href="#connect" class="nav-link" data-section="connect">CONNECT</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button type="button" class="nav-circle-btn" id="open-rofi-btn" title="Command Launcher (Ctrl+K)" aria-label="Open command launcher">
+                <i class="fas fa-terminal"></i>
+            </button>
+            <a href="#culture" class="nav-circle-btn" id="nav-presence-btn" title="Connecting Lanyard presence..." aria-label="Live Discord and Spotify presence">
+                <span class="nav-presence-dot" id="nav-presence-dot"></span>
+            </a>
+            <button type="button" class="nav-circle-btn" id="nav-audio-btn" title="Toggle Lo-Fi Audio (lagu.mp3)" aria-label="Toggle lo-fi audio" aria-pressed="false">
+                <span class="eq-bars"><span></span><span></span><span></span></span>
+            </button>
+        </div>
+    </header>
+
+    <nav class="mobile-dock" aria-label="Mobile navigation">
+        <a href="#overview" class="dock-link active" data-section="overview"><i class="fas fa-bolt"></i><span>Hero</span></a>
+        <a href="#lab" class="dock-link" data-section="lab"><i class="fas fa-terminal"></i><span>Lab</span></a>
+        <a href="#culture" class="dock-link" data-section="culture"><i class="fas fa-headphones"></i><span>Live</span></a>
+        <a href="#arcade" class="dock-link" data-section="arcade"><i class="fas fa-gamepad"></i><span>Vault</span></a>
+        <a href="#connect" class="dock-link" data-section="connect"><i class="fas fa-paper-plane"></i><span>Note</span></a>
+    </nav>
+
+    <div class="rofi-backdrop" id="rofi-backdrop" role="dialog" aria-modal="true" aria-label="Command palette">
+        <div class="rofi-panel">
+            <div class="rofi-input-row">
+                <i class="fas fa-search"></i>
+                <input type="text" class="rofi-input" id="rofi-input" placeholder="jump to section, run shell command, or roll game..." autocomplete="off">
+                <span class="rofi-esc">ESC</span>
+            </div>
+            <div class="rofi-list" id="rofi-list" data-lenis-prevent></div>
+        </div>
+    </div>
+
+    <main>
+        <section id="overview" class="hero-poster">
+            <video class="hero-video" autoplay loop muted playsinline>
+                <source src="video.mp4" type="video/mp4">
+            </video>
+            <div class="hero-scrim"></div>
+
+            <div class="hero-inner">
+                <div class="hero-top-strip">
+                    <div class="hero-pill-group">
+                        <span class="hero-micro-pill red">ARCH</span>
+                        <span class="hero-micro-pill">AI</span>
+                        <span class="hero-micro-pill">OPS</span>
+                    </div>
+                    <span class="hero-coords">SUMATERA UTARA, ID · UTC+7 · FEB 14</span>
+                </div>
+
+                <div class="hero-stage">
+                    <div class="hero-credits">
+                        <span>ARCH LINUX</span>
+                        <span>LOCAL AI</span>
+                        <span>REMOTE OPS</span>
+                        <span>SYSTEMS</span>
+                    </div>
+
+                    <div class="hero-display-wrap">
+                        <h1 class="hero-wordmark" id="hero-wordmark">MIR<span>Z</span>A</h1>
+                        <span class="hero-vertical-alias">KAZEMIR-ZANE · 2007</span>
+
+                        <div class="hero-portrait-stage" id="hero-portrait-stage" title="Tap for shutter snapshot">
+                            <div class="hero-portrait-frame">
+                                <div class="portrait-flash"></div>
+                                <img src="image.jpg" alt="Pria Andara Mirza" class="hero-portrait-img" onerror="this.src='https://i.ibb.co.com/b5gT9tsr/IMG-20260428-180252.jpg'">
+                            </div>
+                            <div class="portrait-footer">
+                                <span id="portrait-caption">THAT'S ME!</span>
+                                <i class="fas fa-camera"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-bottom-row">
+                    <div class="hero-part-block">
+                        <span class="part-kicker">PART I — PRIA ANDARA MIRZA</span>
+                        <p class="hero-bio-text">
+                            <strong>S1 Sistem Komputer UNPAB</strong> (GPA 3.86) · dual-booting <strong>Arch Linux + Hyprland</strong> (Caelestia dotfiles), running local <strong>Ollama LLMs</strong>, managing remote game-store ops, and tuning PC hardware.
+                        </p>
+                    </div>
+
+                    <div class="hero-cta-cluster">
+                        <a href="#lab" class="btn-pill crimson"><i class="fas fa-terminal"></i><span>OPEN SHELL</span></a>
+                        <a href="#connect" class="btn-pill outline-dark"><i class="fas fa-paper-plane"></i><span>DROP A NOTE</span></a>
+                        <div class="stamp-spin" id="hero-stamp-spin" aria-hidden="true">
+                            <svg viewBox="0 0 100 100">
+                                <defs>
+                                    <path id="hero-stamp-path" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"></path>
+                                </defs>
+                                <text fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="9.4" font-weight="600" letter-spacing="2.3">
+                                    <textPath href="#hero-stamp-path">MIRZA · SYSTEMS · ARCH · AI · </textPath>
+                                </text>
+                            </svg>
+                            <span class="stamp-spin-center" style="color: #E11D2E;">01</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="marquee-wrapper" aria-hidden="true">
+            <div class="marquee-ribbon">
+                <div class="marquee-scroll-shift">
+                    <div class="marquee-track">
+                        <span class="marquee-item">ARCH LINUX ✦</span>
+                        <span class="marquee-item">HYPRLAND ✦</span>
+                        <span class="marquee-item">OLLAMA LOCAL AI ✦</span>
+                        <span class="marquee-item">VALORANT ✦</span>
+                        <span class="marquee-item">REMOTE OPS ✦</span>
+                        <span class="marquee-item">CAELESTIA ✦</span>
+                        <span class="marquee-item">BLENDER 3D ✦</span>
+                        <span class="marquee-item">ARCH LINUX ✦</span>
+                        <span class="marquee-item">HYPRLAND ✦</span>
+                        <span class="marquee-item">OLLAMA LOCAL AI ✦</span>
+                        <span class="marquee-item">VALORANT ✦</span>
+                        <span class="marquee-item">REMOTE OPS ✦</span>
+                        <span class="marquee-item">CAELESTIA ✦</span>
+                        <span class="marquee-item">BLENDER 3D ✦</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section id="lab" class="dark-lab-section">
+            <div class="container">
+                <div class="metrics-showcase reveal">
+                    <div class="stack-badges-col">
+                        <span class="mono-label" style="color: var(--dark-muted);">CORE STACK</span>
+                        <div class="stack-badges-row">
+                            <span class="stark-badge">ARCH + HYPRLAND</span>
+                            <span class="stark-badge red">OLLAMA AI</span>
+                        </div>
+                        <div class="dot-pager">
+                            <span class="active"></span><span></span><span></span><span></span>
+                        </div>
+                    </div>
+
+                    <div class="circles-trio">
+                        <div class="metric-circle white">
+                            <span class="circle-label">UNPAB GPA</span>
+                            <span class="circle-value">3.86</span>
+                        </div>
+                        <div class="metric-circle crimson">
+                            <span class="circle-label">REMOTE STORES</span>
+                            <span class="circle-value">3</span>
+                        </div>
+                        <div class="metric-circle noir">
+                            <span class="circle-label">INDEXED LIBRARY</span>
+                            <span class="circle-value" id="metrics-games-count">44+</span>
+                        </div>
+                    </div>
+
+                    <div class="manifesto-quote">
+                        ENGINEERING <span>SYSTEMS</span>, SELF-HOSTING LOCAL LLMS, AND SHIPPING CLEAN INTERFACES FROM SUMATERA UTARA.
+                    </div>
+                </div>
+
+                <div class="lab-grid reveal">
+                    <div class="terminal-card span-7">
+                        <div class="term-bar">
+                            <div class="term-dots"><span></span><span></span><span></span></div>
+                            <span class="term-title">MIRZA@ARCH — FISH (CAELESTIA)</span>
+                            <span class="term-title">TTY1</span>
+                        </div>
+                        <div class="term-chips">
+                            <button type="button" class="term-chip" data-cmd="fastfetch">fastfetch</button>
+                            <button type="button" class="term-chip" data-cmd="ollama list">ollama list</button>
+                            <button type="button" class="term-chip" data-cmd="work">work</button>
+                            <button type="button" class="term-chip" data-cmd="projects">projects</button>
+                            <button type="button" class="term-chip" data-cmd="whoami">whoami</button>
+                            <button type="button" class="term-chip" data-cmd="meow">meow</button>
+                            <button type="button" class="term-chip" data-cmd="clear">clear</button>
+                        </div>
+                        <div class="term-output" id="term-output" data-lenis-prevent></div>
+                        <form class="term-input-row" id="term-form">
+                            <span class="term-prompt">mirza@arch ~ ❯</span>
+                            <input type="text" class="term-input" id="term-input" placeholder="type 'help', 'ollama list', or click a chip..." autocomplete="off" spellcheck="false">
+                        </form>
+                    </div>
+
+                    <div class="brutal-card-dark span-5">
+                        <div>
+                            <div class="card-header-line">
+                                <span class="card-title-dark">LOCAL AI &amp; MCP</span>
+                                <span class="mono-label" style="color: var(--crimson);">OFFLINE + AGENTIC</span>
+                            </div>
+                            <p class="card-copy-dark" style="margin-top: 14px;">
+                                Running local LLMs via Ollama alongside speech pipelines (Whisper &amp; Piper), integrated into AI-assisted dev workflows and custom MCP servers.
+                            </p>
+                        </div>
+                        <div class="tag-row">
+                            <span class="dark-tag red">qwen2.5-coder:32b</span>
+                            <span class="dark-tag red">qwen3:8b</span>
+                            <span class="dark-tag red">llama3.1:8b</span>
+                            <span class="dark-tag">Ollama</span>
+                            <span class="dark-tag">Whisper</span>
+                            <span class="dark-tag">Piper TTS</span>
+                            <span class="dark-tag">Claude Code</span>
+                            <span class="dark-tag">Gemini CLI</span>
+                            <span class="dark-tag">Google Antigravity</span>
+                            <span class="dark-tag">MCP Server</span>
+                            <span class="dark-tag">GEMINI.md</span>
+                            <span class="dark-tag">.gemini/skills</span>
+                            <span class="dark-tag">.agent/workflows</span>
+                        </div>
+                    </div>
+
+                    <div class="brutal-card-dark span-5">
+                        <div class="card-header-line">
+                            <span class="card-title-dark">OPS &amp; ACADEMICS</span>
+                            <span class="mono-label" style="color: var(--dark-muted);">REMOTE + CAMPUS</span>
+                        </div>
+                        <div class="ops-stack">
+                            <div class="ops-item">
+                                <div>
+                                    <div class="ops-title">Remote CS &amp; Panel Manager</div>
+                                    <div class="ops-sub">Customer support, server control panel &amp; Discord ops for rainyfeel, senseigamesshop, digibross</div>
+                                </div>
+                                <span class="ops-pill">REMOTE</span>
+                            </div>
+                            <div class="ops-item">
+                                <div>
+                                    <div class="ops-title">Digital Goods &amp; PC Services</div>
+                                    <div class="ops-sub">Game/app accounts &amp; MLBB diamonds (Shopee, WA, Discord) · Freelance OS install, PC tuning &amp; game modding</div>
+                                </div>
+                                <span class="ops-pill">FREELANCE</span>
+                            </div>
+                            <div class="ops-item">
+                                <div>
+                                    <div class="ops-title">S1 Sistem Komputer · UNPAB</div>
+                                    <div class="ops-sub">Reguler 2B / Kelas Karyawan · Currently on a 1-semester leave</div>
+                                </div>
+                                <span class="ops-pill">GPA 3.86</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="brutal-card-dark span-7">
+                        <div>
+                            <div class="card-header-line">
+                                <span class="card-title-dark">CODE &amp; ROADMAP</span>
+                                <span class="mono-label" style="color: var(--dark-muted);">PYTHON · C++ · FLASK</span>
+                            </div>
+                            <div class="tag-row" style="margin-top: 14px; margin-bottom: 16px;">
+                                <span class="dark-tag">Python</span>
+                                <span class="dark-tag">C++</span>
+                                <span class="dark-tag">Flask</span>
+                                <span class="dark-tag">HTML / CSS</span>
+                                <span class="dark-tag">SQL</span>
+                                <span class="dark-tag">Arch Linux</span>
+                                <span class="dark-tag">Hyprland</span>
+                                <span class="dark-tag">Caelestia</span>
+                                <span class="dark-tag">Fish Shell</span>
+                                <span class="dark-tag">Cloudflare Tunnel</span>
+                            </div>
+                            <div class="projects-grid">
+                                <div class="proj-box">
+                                    <div class="proj-top"><span class="proj-name">mirza.is-a.dev</span><span class="proj-status">LIVE</span></div>
+                                    <p class="proj-desc">Responsive personal bio on GitHub Pages with visit counter &amp; Telegram/Discord alerts.</p>
+                                </div>
+                                <div class="proj-box">
+                                    <div class="proj-top"><span class="proj-name">Roblox Studio MCP</span><span class="proj-status">EXPLORING</span></div>
+                                    <p class="proj-desc">Bridging Gemini CLI &amp; Google Antigravity into Roblox Studio via custom MCP Server.</p>
+                                </div>
+                                <div class="proj-box">
+                                    <div class="proj-top"><span class="proj-name">Flask Audio Controller</span><span class="proj-status">BUILDING</span></div>
+                                    <p class="proj-desc">Python Flask web controller for local system audio over Cloudflare Tunnel.</p>
+                                </div>
+                                <div class="proj-box">
+                                    <div class="proj-top"><span class="proj-name">IT / Dev Internship</span><span class="proj-status">OPEN</span></div>
+                                    <p class="proj-desc">Exploring software &amp; IT internship opportunities remotely or on-site in Medan.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="canvas-seam" aria-hidden="true">
+            <div class="canvas-seam-curve"></div>
+            <div class="seam-markers">
+                <span class="seam-dot red"><i class="fas fa-arrow-down"></i></span>
+                <span class="seam-dot white"><i class="fas fa-asterisk"></i></span>
+            </div>
+        </div>
+
+        <section id="showcase" class="light-editorial">
+            <div class="container">
+                <div id="culture" class="reveal">
+                    <div class="editorial-split-head">
+                        <div class="split-giant-line">
+                            SYSTEMS <span class="sub-word">BY</span><br>
+                            PRIA ANDARA MIRZA
+                        </div>
+                        <div class="part-ii-aside">
+                            <span class="part-kicker" style="color: var(--crimson);">PART II — SOUND, TASTE &amp; ARCHIVE</span>
+                            <p>
+                                <strong>Beyond the terminal:</strong> Liquid drum and bass, gamelan-electronic fusion, anime &amp; Junji Ito horror, competitive FPS queues, modded sandboxes, and 3D modeling in Blender.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="editorial-sub-banner">
+                        SOUNDTRACK, <span>LIVE PRESENCE</span> &amp; CURATED GAME ARCHIVE
+                    </div>
+
+                    <div class="culture-monolith-grid">
+                        <div class="index-col-pair">
+                            <div class="index-block">
+                                <span class="index-num">01</span>
+                                <h3 class="index-heading">SOUND &amp; GENRES</h3>
+                                <p class="index-copy">Daily rotation across Spotify &amp; YouTube Music — fast breaks, warm lo-fi, and classical keys.</p>
+                                <div class="light-tag-list">
+                                    <span class="light-tag red">Liquid DnB</span>
+                                    <span class="light-tag red">Gamelan-Electronic</span>
+                                    <span class="light-tag">Lo-Fi</span>
+                                    <span class="light-tag">Indie</span>
+                                    <span class="light-tag">Classical Piano</span>
+                                    <span class="light-tag">Keeno</span>
+                                    <span class="light-tag">Eric Prydz</span>
+                                    <span class="light-tag">Hindia</span>
+                                    <span class="light-tag">wave to earth</span>
+                                </div>
+                            </div>
+
+                            <div class="index-block">
+                                <span class="index-num">02</span>
+                                <h3 class="index-heading">DESK RITUALS</h3>
+                                <p class="index-copy">
+                                    19 y/o based in Sumatera Utara. Late-night tinkerer practicing intermittent fasting (evening window), zero alcohol, and sharing desk space with two cats.
+                                </p>
+                                <div class="light-tag-list">
+                                    <span class="light-tag">Sumatera Utara</span>
+                                    <span class="light-tag">Cat &amp; Kitten</span>
+                                    <span class="light-tag">IF Evening Window</span>
+                                    <span class="light-tag">Zero Alcohol</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <aside class="monolith-card" id="lanyard-card">
+                            <div class="monolith-head">
+                                <span>LANYARD // LIVE</span>
+                                <span class="monolith-badge">
+                                    <span class="monolith-dot" id="monolith-dot"></span>
+                                    <span id="monolith-status-text">SYNCING</span>
+                                </span>
+                            </div>
+
+                            <div class="monolith-profile">
+                                <img src="image.jpg" alt="Discord Avatar" class="monolith-avatar" id="monolith-avatar" onerror="this.src='https://i.ibb.co.com/b5gT9tsr/IMG-20260428-180252.jpg'">
+                                <div>
+                                    <div class="monolith-user" id="monolith-username">KAZEMIR-ZANE</div>
+                                    <div class="monolith-sub" id="monolith-sub">Connecting Discord...</div>
+                                </div>
+                            </div>
+
+                            <div class="monolith-spotify-box" id="monolith-spotify-box">
+                                <div class="mono-sp-row">
+                                    <img class="mono-sp-art" id="mono-sp-art" alt="Spotify cover">
+                                    <div class="mono-sp-icon"><i class="fab fa-spotify"></i></div>
+                                    <div class="mono-sp-info">
+                                        <div class="mono-sp-song" id="mono-sp-song">Spotify Standby</div>
+                                        <div class="mono-sp-artist" id="mono-sp-artist">Waiting for live track</div>
+                                    </div>
+                                </div>
+                                <div class="sp-progress-wrap">
+                                    <div class="sp-progress-bar">
+                                        <div class="sp-progress-fill" id="sp-progress-fill"></div>
+                                    </div>
+                                    <div class="sp-progress-times">
+                                        <span id="sp-elapsed">0:00</span>
+                                        <span id="sp-duration">0:00</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <a href="https://discord.gg/SxHNkeURdJ" target="_blank" rel="noopener noreferrer" class="btn-pill crimson" id="monolith-cta" style="width: 100%;">
+                                <span id="monolith-cta-label">JOIN DISCORD</span>
+                                <i class="fas fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </aside>
+
+                        <div class="index-col-pair">
+                            <div class="index-block">
+                                <span class="index-num">03</span>
+                                <h3 class="index-heading">ANIME &amp; CINEMA</h3>
+                                <p class="index-copy">Sci-fi classics, cosmic &amp; psychological horror, shonen adventures, and Junji Ito manga panels.</p>
+                                <div class="light-tag-list">
+                                    <span class="light-tag">Mushoku Tensei</span>
+                                    <span class="light-tag">Demon Slayer</span>
+                                    <span class="light-tag">One Piece</span>
+                                    <span class="light-tag red">Junji Ito</span>
+                                    <span class="light-tag">The Matrix</span>
+                                    <span class="light-tag">Nope</span>
+                                    <span class="light-tag">It Follows</span>
+                                    <span class="light-tag">MCU</span>
+                                </div>
+                            </div>
+
+                            <div class="index-block">
+                                <span class="index-num">04</span>
+                                <h3 class="index-heading">CREATORS &amp; ESPORTS</h3>
+                                <p class="index-copy">Creators, esports rosters, and VTubers in the daily feed.</p>
+                                <div class="light-tag-list" style="margin-bottom: 14px;">
+                                    <span class="light-tag">Luthfi Halimawan</span>
+                                    <span class="light-tag">MiawAug</span>
+                                    <span class="light-tag red">ONIC Esports</span>
+                                    <span class="light-tag">Phase Connect</span>
+                                </div>
+                                <div class="stamp-spin" id="hero-stamp-spin" aria-hidden="true">
+                                    <svg viewBox="0 0 100 100">
+                                        <defs>
+                                            <path id="culture-stamp-path" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"></path>
+                                        </defs>
+                                        <text fill="#0A0A0A" font-family="JetBrains Mono, monospace" font-size="9.4" font-weight="700" letter-spacing="2.2">
+                                            <textPath href="#culture-stamp-path">CULTURE · SOUND · ARCHIVE · </textPath>
+                                        </text>
+                                    </svg>
+                                    <span class="stamp-spin-center" style="color: #E11D2E;">04</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="arcade" class="arcade-block reveal">
+                    <div class="arcade-head-row">
+                        <div>
+                            <span class="mono-label" style="color: var(--crimson);">03 · GAMING, SERVERS &amp; STUDIO</span>
+                            <h2 class="arcade-heading">THE <span>ARCADE</span> VAULT</h2>
+                        </div>
+                        <p class="part-ii-aside">
+                            Competitive FPS aim, sim-racing telemetry, modded sandboxes, multiplayer Paper/Geyser servers, Premiere Pro 2026 edits, and Blender 3D scenes.
+                        </p>
+                    </div>
+
+                    <div class="arcade-highlights">
+                        <div class="genre-card">
+                            <div class="genre-icon"><i class="fas fa-crosshairs"></i></div>
+                            <div class="genre-title">Competitive FPS</div>
+                            <div class="genre-sub">Valorant (NAdriayan#Mirza), Apex Legends, Counter-Strike 2 &amp; TETR.IO.</div>
+                        </div>
+                        <div class="genre-card">
+                            <div class="genre-icon"><i class="fas fa-flag-checkered"></i></div>
+                            <div class="genre-title">Open World &amp; Sim</div>
+                            <div class="genre-sub">GTA V / FiveM, RDR2, Cyberpunk 2077, Elden Ring, Assetto Corsa, Forza, NFS, EA FC, WuWa.</div>
+                        </div>
+                        <div class="genre-card">
+                            <div class="genre-icon"><i class="fas fa-cubes"></i></div>
+                            <div class="genre-title">Minecraft &amp; Mods</div>
+                            <div class="genre-sub">Java &amp; Bedrock admin (Paper, Geyser, LuckPerms), Fabric shaders, Distant Horizons, Menyoo, SMAPI.</div>
+                        </div>
+                        <div class="genre-card">
+                            <div class="genre-icon"><i class="fas fa-film"></i></div>
+                            <div class="genre-title">3D &amp; Video Edits</div>
+                            <div class="genre-sub">Game highlights &amp; Minecraft mod shorts in Premiere Pro 2026 &amp; Clipchamp · 3D modeling in Blender.</div>
+                        </div>
+                    </div>
+
+                    <div class="vault-shell">
+                        <div class="vault-toolbar">
+                            <div class="vault-search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" class="vault-search-input" id="vault-search" placeholder="Search games or tools..." autocomplete="off">
+                            </div>
+                            <div class="vault-controls">
+                                <button type="button" class="filter-pill active" data-filter="all">All</button>
+                                <button type="button" class="filter-pill" data-filter="games">Games</button>
+                                <button type="button" class="filter-pill" data-filter="featured">Competitive &amp; Sim</button>
+                                <button type="button" class="filter-pill" data-filter="tools">Tools &amp; Software</button>
+                                <button type="button" class="picker-btn" id="random-game-btn" title="Pick a random playable game">
+                                    <i class="fas fa-dice"></i>
+                                    <span>Random Game</span>
+                                </button>
+                                <span class="vault-count" id="vault-count">0 items</span>
+                            </div>
+                        </div>
+
+                        <div class="random-pick-banner" id="random-pick-banner" aria-live="polite">
+                            <div class="pick-cover-wrap" id="pick-cover-wrap"></div>
+                            <div class="pick-body">
+                                <div class="pick-kicker"><i class="fas fa-dice"></i><span id="pick-kicker-text">tonight's random pick</span></div>
+                                <div class="pick-title" id="pick-title">Game Title</div>
+                                <div class="pick-tag" id="pick-tag">steam game</div>
+                            </div>
+                            <div class="pick-actions">
+                                <a href="#" target="_blank" rel="noopener noreferrer" class="pick-action-btn" id="pick-steam-link" style="display: none;">
+                                    <i class="fab fa-steam"></i>
+                                    <span>Steam</span>
+                                </a>
+                                <button type="button" class="pick-action-btn primary" id="pick-reroll-btn">
+                                    <i class="fas fa-rotate"></i>
+                                    <span>Roll Again</span>
+                                </button>
+                                <button type="button" class="pick-close-btn" id="pick-close-btn" aria-label="Dismiss random pick">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="vault-grid" id="vault-grid"></div>
+
+                        <div class="vault-footer">
+                            <button type="button" class="btn-pill outline-light" id="vault-expand-btn" style="display: none;"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="connect" class="connect-section reveal">
+            <div class="container">
+                <h2 class="connect-outro-title">DROP A <span>SIGNAL</span></h2>
+
+                <div class="connect-grid">
+                    <div class="connect-panel">
+                        <div>
+                            <span class="mono-label" style="color: var(--crimson);">01 — DIRECT CHANNELS</span>
+                            <h3 class="index-heading" style="margin-top: 8px;">FIND ME ON THE GRID</h3>
+                            <p class="index-copy">Internships (Remote / Medan), PC hardware tuning, server admin, or Valorant queues.</p>
+                        </div>
+
+                        <div class="social-indexed-list">
+                            <a href="https://github.com/Kazemir-Zane" target="_blank" rel="noopener noreferrer" class="social-indexed-item">
+                                <span class="social-idx-left"><span class="social-idx-num">01</span><span class="social-idx-name">GITHUB</span></span>
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="https://discord.gg/SxHNkeURdJ" target="_blank" rel="noopener noreferrer" class="social-indexed-item">
+                                <span class="social-idx-left"><span class="social-idx-num">02</span><span class="social-idx-name">DISCORD</span></span>
+                                <i class="fab fa-discord"></i>
+                            </a>
+                            <a href="https://www.instagram.com/mzaa_andr/" target="_blank" rel="noopener noreferrer" class="social-indexed-item">
+                                <span class="social-idx-left"><span class="social-idx-num">03</span><span class="social-idx-name">INSTAGRAM</span></span>
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="https://steamcommunity.com/id/KazemirZane/" target="_blank" rel="noopener noreferrer" class="social-indexed-item">
+                                <span class="social-idx-left"><span class="social-idx-num">04</span><span class="social-idx-name">STEAM</span></span>
+                                <i class="fab fa-steam"></i>
+                            </a>
+                        </div>
+
+                        <div class="utility-chips-row">
+                            <button type="button" class="btn-pill solid-dark" id="copy-riot-btn">
+                                <i class="fas fa-crosshairs"></i>
+                                <span>COPY RIOT ID: NAdriayan#Mirza</span>
+                            </button>
+                            <button type="button" class="btn-pill outline-light" id="alias-btn" title="Cycle aliases">
+                                <span id="alias-text">KAZEMIR-ZANE</span>
+                                <i class="fas fa-shuffle"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="connect-panel">
+                        <div>
+                            <span class="mono-label" style="color: var(--crimson);">02 — ANONYMOUS INBOX</span>
+                            <h3 class="index-heading" style="margin-top: 8px;">LEAVE A SECRET NOTE</h3>
+                            <p class="index-copy">Zero names, zero traces — delivered directly to my private PythonAnywhere Flask endpoint.</p>
+                        </div>
+
+                        <form class="secret-form" id="secret-form">
+                            <textarea id="secret-input" class="secret-textarea" maxlength="500" placeholder="Write anything — feedback, song recs, internship leads, or just say hi..."></textarea>
+                            <div class="secret-footer">
+                                <span class="mono-label" id="secret-counter" style="color: var(--light-muted);">0 / 500</span>
+                                <button type="submit" class="btn-pill crimson" id="secret-submit-btn">
+                                    <span>SEND NOTE</span>
+                                    <i class="fas fa-arrow-up-right-from-square"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <footer class="site-footer">
+                    <span>© 2026 PRIA ANDARA MIRZA · SUMATERA UTARA, INDONESIA</span>
+                    <span>MIRZA.IS-A.DEV · PRESS CTRL+K FOR LAUNCHER</span>
+                </footer>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
