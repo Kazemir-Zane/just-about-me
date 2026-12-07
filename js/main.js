@@ -1,14 +1,16 @@
-import { createToast, initHeroInteractions, initScrollObservers } from './ui.js?v=20261207g';
-import { initParallax } from './parallax.js?v=20261207g';
-import { initAudio } from './audio.js?v=20261207g';
-import { initTerminal } from './terminal.js?v=20261207g';
-import { initArcade } from './arcade.js?v=20261207g';
-import { initPresence } from './presence.js?v=20261207g';
-import { initConnect } from './connect.js?v=20261207g';
-import { initRofi } from './rofi.js?v=20261207g';
+import { createToast, initHeroInteractions, initScrollObservers } from './ui.js?v=20261207j';
+import { initParallax } from './parallax.js?v=20261207j';
+import { initScene3D } from './scene3d.js?v=20261207j';
+import { initAudio } from './audio.js?v=20261207j';
+import { initTerminal } from './terminal.js?v=20261207j';
+import { initArcade } from './arcade.js?v=20261207j';
+import { initPresence } from './presence.js?v=20261207j';
+import { initConnect } from './connect.js?v=20261207j';
+import { initRofi } from './rofi.js?v=20261207j';
 
 const showToast = createToast();
 const { scrollToTarget, refreshScroll, stopScroll, startScroll } = initParallax();
+initScene3D();
 
 initHeroInteractions(showToast);
 initScrollObservers();
