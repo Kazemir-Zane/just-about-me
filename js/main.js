@@ -4,7 +4,7 @@ import { initScene3D } from './scene3d.js?v=20261207j';
 import { initAudio } from './audio.js?v=20261207j';
 import { initTerminal } from './terminal.js?v=20261207j';
 import { initArcade } from './arcade.js?v=20261207j';
-import { initPresence } from './presence.js?v=20261207j';
+import { initPresence } from './presence.js?v=20261207l';
 import { initConnect } from './connect.js?v=20261207j';
 import { initRofi } from './rofi.js?v=20261207j';
 

@@ -22,7 +22,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <link rel="stylesheet" href="css/base.css?v=20261206b">
-    <link rel="stylesheet" href="css/layout.css?v=20261207i">
+    <link rel="stylesheet" href="css/layout.css?v=20261207k">
     <link rel="stylesheet" href="css/terminal.css?v=20261206b">
     <link rel="stylesheet" href="css/arcade.css?v=20261206b">
 </head>
@@ -393,29 +393,70 @@
                             </div>
 
                             <div class="monolith-profile">
-                                <img src="image.jpg" alt="Discord Avatar" class="monolith-avatar" id="monolith-avatar" width="48" height="48" loading="lazy" decoding="async">
-                                <div>
+                                <div class="monolith-avatar-wrap">
+                                    <img src="image.jpg" alt="Discord Avatar" class="monolith-avatar" id="monolith-avatar" width="46" height="46" loading="lazy" decoding="async">
+                                    <span class="monolith-presence-ring" id="monolith-presence-ring" aria-hidden="true"></span>
+                                </div>
+                                <div class="monolith-profile-meta">
                                     <div class="monolith-user" id="monolith-username">KAZEMIR-ZANE</div>
                                     <div class="monolith-sub" id="monolith-sub">Connecting Discord...</div>
                                 </div>
                             </div>
 
-                            <div class="monolith-spotify-box standby" id="monolith-spotify-box">
-                                <div class="mono-sp-row">
-                                    <img class="mono-sp-art" id="mono-sp-art" alt="Activity cover">
-                                    <div class="mono-sp-icon" id="mono-sp-icon"><i class="fas fa-music"></i></div>
-                                    <div class="mono-sp-info">
-                                        <div class="mono-sp-song" id="mono-sp-song">Music Standby</div>
-                                        <div class="mono-sp-artist" id="mono-sp-artist">Waiting for live track</div>
+                            <div class="monolith-activities" id="monolith-activities">
+                                <div class="monolith-activity-box game-box" id="monolith-game-box" hidden>
+                                    <div class="mono-act-kicker">
+                                        <span class="mono-act-tag crimson"><i class="fas fa-gamepad"></i><span>PLAYING</span></span>
+                                        <span class="mono-act-timer" id="mono-game-elapsed" hidden>00:00:00 elapsed</span>
+                                    </div>
+                                    <div class="mono-act-row">
+                                        <div class="mono-act-media" id="mono-game-media">
+                                            <img class="mono-act-art" id="mono-game-art" alt="Game icon" referrerpolicy="no-referrer">
+                                            <div class="mono-act-icon" id="mono-game-icon"><i class="fas fa-gamepad"></i></div>
+                                        </div>
+                                        <div class="mono-act-info">
+                                            <div class="mono-act-title" id="mono-game-name">Game</div>
+                                            <div class="mono-act-line" id="mono-game-details" hidden></div>
+                                            <div class="mono-act-line muted" id="mono-game-state" hidden></div>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="sp-progress-wrap">
-                                    <div class="sp-progress-bar">
-                                        <div class="sp-progress-fill" id="sp-progress-fill"></div>
+
+                                <div class="monolith-activity-box music-box" id="monolith-music-box" hidden>
+                                    <div class="mono-act-kicker">
+                                        <span class="mono-act-tag music" id="mono-music-source"><i class="fas fa-music" id="mono-music-source-icon"></i><span id="mono-music-source-label">MUSIC</span></span>
+                                        <span class="mono-act-live">LIVE</span>
                                     </div>
-                                    <div class="sp-progress-times">
-                                        <span id="sp-elapsed">0:00</span>
-                                        <span id="sp-duration">0:00</span>
+                                    <div class="mono-act-row">
+                                        <div class="mono-act-media" id="mono-music-media">
+                                            <img class="mono-act-art" id="mono-music-art" alt="Album art" referrerpolicy="no-referrer">
+                                            <div class="mono-act-icon" id="mono-music-icon"><i class="fas fa-music"></i></div>
+                                        </div>
+                                        <div class="mono-act-info">
+                                            <div class="mono-act-title" id="mono-music-song">Track</div>
+                                            <div class="mono-act-line muted" id="mono-music-artist">Artist</div>
+                                        </div>
+                                    </div>
+                                    <div class="sp-progress-wrap" id="mono-music-progress" hidden>
+                                        <div class="sp-progress-bar">
+                                            <div class="sp-progress-fill" id="sp-progress-fill"></div>
+                                        </div>
+                                        <div class="sp-progress-times">
+                                            <span id="sp-elapsed">0:00</span>
+                                            <span id="sp-duration">0:00</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="monolith-activity-box standby-box" id="monolith-standby-box">
+                                    <div class="mono-act-row">
+                                        <div class="mono-act-media">
+                                            <div class="mono-act-icon standby"><i class="fas fa-satellite-dish"></i></div>
+                                        </div>
+                                        <div class="mono-act-info">
+                                            <div class="mono-act-title" id="mono-standby-title">Standby</div>
+                                            <div class="mono-act-line muted" id="mono-standby-sub">Waiting for live game or music</div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -626,6 +667,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script type="module" src="js/main.js?v=20261207j"></script>
+    <script type="module" src="js/main.js?v=20261207l"></script>
 </body>
 </html>
